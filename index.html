@@ -1,36 +1,83 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AS NET ZONE | Digital Service Center</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AS NET ZONE - Free online photo tools for resize, compress, crop, passport photos and image conversion.">
+<title>AS NET ZONE | Photo Tools</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;color:#17233b;background:#f5f8ff;line-height:1.6}
-header{background:linear-gradient(120deg,#061b48,#075bd4);color:#fff;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{font-size:clamp(25px,4vw,38px);font-weight:900;letter-spacing:1px}.logo span{color:#ffd329}nav a{color:white;text-decoration:none;margin-left:15px;font-weight:bold}
-.hero{padding:70px 7%;display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center;background:linear-gradient(120deg,#e8f2ff,#fff)}
-h1{font-size:clamp(36px,6vw,60px);line-height:1.1;color:#061b48}h1 span{color:#075bd4}.hero p{font-size:19px;margin:20px 0;color:#53627a}
-.btn{display:inline-block;background:#ed2727;color:#fff;padding:13px 24px;border-radius:8px;text-decoration:none;font-weight:bold}
-.art{background:linear-gradient(145deg,#075bd4,#061b48);color:white;border-radius:22px;padding:35px;text-align:center}.art div{font-size:95px}.art h3{color:#ffd329;font-size:23px}
-section{padding:55px 7%}.title{text-align:center;font-size:34px;color:#061b48;margin-bottom:10px}.sub{text-align:center;color:#607089;margin-bottom:32px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}.card{background:white;padding:24px;border-radius:14px;border:1px solid #e2ebfa;box-shadow:0 5px 18px #142b5010}.icon{font-size:34px}.card h3{color:#075bd4;margin:8px 0}
-.about{background:#061b48;color:white;text-align:center}.about .title{color:white}.about p{max-width:750px;margin:12px auto;color:#d7e5ff}
-.contact{background:#eaf3ff}.contactbox{max-width:720px;margin:auto;background:white;padding:28px;border-radius:16px;text-align:center}.contactbox p{font-size:18px;margin:8px}.phone{color:#075bd4;font-weight:bold;font-size:24px}footer{background:#041334;color:#c8d8f6;text-align:center;padding:20px}
-@media(max-width:700px){.hero{grid-template-columns:1fr;padding:48px 6%}section{padding:42px 6%}nav a{margin:0 9px 0 0}}
-</style></head>
+:root{--navy:#10264c;--blue:#246bfe;--bg:#f4f7fc;--ink:#17233a;--muted:#66758c;--line:#dce4f0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#10264c,#246bfe);color:#fff;padding:25px 18px 30px}
+.wrap{max-width:1050px;margin:auto}header .brand{font-size:26px;font-weight:850;letter-spacing:.5px}header p{margin:7px 0 0;color:#e5edff}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}nav a{color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:999px;padding:8px 13px;font-size:14px}
+main{max-width:1050px;margin:25px auto;padding:0 15px}.intro{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:20px}.intro h1{font-size:25px;margin:0}.intro p{color:var(--muted);margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.tool{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 14px #10264c08}.tool h3{margin:0 0 8px;font-size:18px}.tool p{color:var(--muted);font-size:14px;min-height:38px;margin:0 0 14px}.tool button,.primary{border:0;background:var(--blue);color:#fff;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}.tool button:hover,.primary:hover{filter:brightness(.94)}
+.panel{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}.panel h2{margin:0 0 15px;font-size:21px}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px;margin:15px 0}
+label{display:block;font-size:13px;font-weight:700;color:#42516a;margin-bottom:6px}input,select{width:100%;border:1px solid #cbd6e5;border-radius:9px;padding:10px;background:#fff;color:#17233a}
+.filebox{border:2px dashed #b7c8e2;border-radius:12px;padding:17px;text-align:center;background:#f8fbff}
+.preview{display:flex;gap:15px;align-items:flex-start;flex-wrap:wrap;margin:15px 0}.preview img{max-width:100%;max-height:320px;border-radius:10px;border:1px solid var(--line)}.status{color:#246bfe;font-weight:700;margin:10px 0}.note{font-size:13px;color:var(--muted)}.hidden{display:none}
+footer{text-align:center;color:var(--muted);padding:30px 15px}footer strong{color:var(--navy)}
+@media(max-width:600px){header .brand{font-size:22px}.intro{display:block}.intro h1{font-size:22px}.panel{padding:15px}}
+</style>
+</head>
 <body>
-<header><div class="logo">AS <span>NET</span> ZONE</div><nav><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
-<section class="hero" id="home"><div><h1>Your Digital<br><span>Service Partner</span></h1><p>Fast Service • Better Support<br>Online forms, digital assistance, printing and more—all at one place.</p><a class="btn" href="#contact">Contact Us</a></div><div class="art"><div>💻</div><h3>ALL SERVICES AVAILABLE</h3><p>Reliable • Helpful • Convenient</p></div></section>
-<section id="services"><h2 class="title">Our Services</h2><p class="sub">Digital and everyday services under one roof</p><div class="cards">
-<div class="card"><div class="icon">🌐</div><h3>Online Forms</h3><p>Online applications and form-filling assistance.</p></div>
-<div class="card"><div class="icon">🪪</div><h3>Aadhaar / PAN Help</h3><p>Guidance for available Aadhaar and PAN services.</p></div>
-<div class="card"><div class="icon">🖨️</div><h3>Printing</h3><p>Document and photo printing services.</p></div>
-<div class="card"><div class="icon">📄</div><h3>Photocopy</h3><p>Quick and convenient document photocopying.</p></div>
-<div class="card"><div class="icon">📚</div><h3>Lamination</h3><p>Protect important documents with lamination.</p></div>
-<div class="card"><div class="icon">💳</div><h3>Online Bill Payment</h3><p>Help with supported online bill-payment services.</p></div>
-<div class="card"><div class="icon">🎓</div><h3>Student Services</h3><p>Application and online assistance for students.</p></div>
-<div class="card"><div class="icon">✨</div><h3>Other Services</h3><p>Ask us about other available digital services.</p></div>
-</div></section>
-<section class="about" id="about"><h2 class="title">About AS NET ZONE</h2><p>Your neighborhood digital service center, focused on helpful support and convenient access to online services. Visit us for assistance with forms, printing and more.</p></section>
-<section class="contact" id="contact"><h2 class="title">Contact & Visit Us</h2><p class="sub">We look forward to helping you</p><div class="contactbox"><p><strong>📍 Address:</strong> Sadikpur, Napitpara</p><p><strong>🏪 Center:</strong> AS NET ZONE</p><p class="phone">📞 7718702956</p><a class="btn" href="tel:7718702956">Call Now</a></div></section>
-<footer>© 2026 AS NET ZONE • Your Digital Service Partner</footer>
-</body></html>
+<header><div class="wrap">
+<div class="brand">📷 AS NET ZONE</div>
+<p>Free Online Photo & Image Tools • সহজে ছবি তৈরি, Resize ও Compress করুন</p>
+<nav><a href="#tools">All Tools</a><a href="#work">Start Editing</a><a href="#about">About</a></nav>
+</div></header>
+<main>
+<div class="intro"><div><h1>Photo Tools Center</h1><p>ছবি আপলোড করুন, টুল বেছে নিন, তারপর প্রসেস করা ছবি ডাউনলোড করুন।</p></div></div>
+<section id="tools" class="grid">
+<div class="tool"><h3>📉 Compress Image</h3><p>JPG ছবির ফাইল সাইজ কমান, টার্গেট KB সেট করুন।</p><button onclick="selectTool('compress')">Open Tool</button></div>
+<div class="tool"><h3>📐 Resize Image</h3><p>Pixel অনুযায়ী ছবির Width ও Height বদলান।</p><button onclick="selectTool('resize')">Open Tool</button></div>
+<div class="tool"><h3>🪪 Passport Photo</h3><p>35×45 mm অনুপাতের ছবি বানান ও JPG ডাউনলোড করুন।</p><button onclick="selectTool('passport')">Open Tool</button></div>
+<div class="tool"><h3>✂️ Crop Image</h3><p>ছবির চারপাশের অংশ বাদ দিয়ে অনুপাত অনুযায়ী Crop করুন।</p><button onclick="selectTool('crop')">Open Tool</button></div>
+<div class="tool"><h3>🔄 JPG / PNG Convert</h3><p>ছবি JPG বা PNG ফরম্যাটে সেভ করুন।</p><button onclick="selectTool('convert')">Open Tool</button></div>
+<div class="tool"><h3>🖨️ A4 Photo Sheet</h3><p>একটি ছবি A4 পেজে একাধিক কপি সাজিয়ে প্রিন্টের জন্য নিন।</p><button onclick="selectTool('a4')">Open Tool</button></div>
+</section>
+<section id="work" class="panel">
+<h2 id="toolTitle">Choose a Photo Tool</h2>
+<div class="filebox"><label for="file">Upload image (JPG, PNG, WEBP)</label><input id="file" type="file" accept="image/*"><p class="note">এই টুলগুলো আপনার ব্রাউজারেই ছবি প্রসেস করে; সার্ভারে আপলোড করে না।</p></div>
+<div id="settings" class="controls hidden"></div>
+<div class="preview"><div><img id="preview" class="hidden" alt="Image preview"></div><div id="info" class="note"></div></div>
+<div><button id="process" class="primary" disabled>Process Image</button> <a id="download" class="hidden" download="as-net-zone-image.jpg"><button class="primary" type="button">Download Image</button></a></div>
+<div id="status" class="status" aria-live="polite"></div>
+</section>
+<section id="about" class="panel"><h2>About AS NET ZONE</h2><p>AS NET ZONE — আপনার অনলাইন ফর্ম, প্রিন্ট ও ফটো কাজের সহায়ক।</p><p class="note">Photo Tools ব্যবহার করতে ছবি নির্বাচন করুন। সরকারি আবেদন জমা দেওয়ার আগে সংশ্লিষ্ট পোর্টালের নির্দিষ্ট ছবি ও ফাইল সাইজের নিয়ম যাচাই করুন।</p></section>
+</main>
+<footer><strong>AS NET ZONE</strong> • Photo Tools<br>Made for easy image editing</footer>
+<script>
+let tool='compress', image=null, fileName='image', resultUrl='';
+const fileInput=document.getElementById('file'), settings=document.getElementById('settings'), title=document.getElementById('toolTitle'), preview=document.getElementById('preview'), info=document.getElementById('info'), processBtn=document.getElementById('process'), download=document.getElementById('download'), status=document.getElementById('status');
+const configs={
+compress:{title:'Compress Image',fields:`<div><label>Target size (KB, approx.)</label><input id="targetKB" type="number" min="10" max="10000" value="100"></div><div><label>Format</label><select id="format"><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option></select></div>`},
+resize:{title:'Resize Image',fields:`<div><label>Width (px)</label><input id="width" type="number" min="1" value="600"></div><div><label>Height (px)</label><input id="height" type="number" min="1" value="800"></div><div><label>Keep aspect ratio</label><select id="ratio"><option value="yes">Yes</option><option value="no">No</option></select></div><div><label>Format</label><select id="format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div>`},
+passport:{title:'Passport Photo (35×45 mm ratio)',fields:`<div><label>Width (pixels)</label><input id="width" type="number" value="413" min="1"></div><div><label>Height (pixels)</label><input id="height" type="number" value="531" min="1"></div><div><label>Background</label><select id="bg"><option value="white">White</option><option value="#eaf2ff">Light blue</option><option value="#eeeeee">Light grey</option></select></div>`},
+crop:{title:'Crop Image (center crop)',fields:`<div><label>Aspect ratio</label><select id="aspect"><option value="free">Original</option><option value="1:1">Square 1:1</option><option value="3:4">3:4</option><option value="4:3">4:3</option><option value="35:45">Passport 35:45</option><option value="4:5">4:5</option></select></div><div><label>Output width (px)</label><input id="width" type="number" value="600"></div>`},
+convert:{title:'Convert Image to JPG / PNG',fields:`<div><label>Output format</label><select id="format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select></div><div><label>JPG quality</label><input id="quality" type="number" min=".1" max="1" step=".05" value=".92"></div>`},
+a4:{title:'A4 Photo Sheet (multiple copies)',fields:`<div><label>Photos per row</label><input id="cols" type="number" min="1" max="8" value="3"></div><div><label>Number of rows</label><input id="rows" type="number" min="1" max="12" value="4"></div><div><label>Photo width (mm)</label><input id="mmw" type="number" min="10" max="100" value="35"></div><div><label>Photo height (mm)</label><input id="mmh" type="number" min="10" max="100" value="45"></div><div><label>Page background</label><select id="bg"><option value="white">White</option><option value="#eeeeee">Light grey</option></select></div>`}
+};
+function selectTool(t){tool=t;title.textContent=configs[t].title;settings.innerHTML=configs[t].fields;settings.classList.remove('hidden');status.textContent='';download.classList.add('hidden');document.getElementById('work').scrollIntoView({behavior:'smooth'});}
+fileInput.addEventListener('change',()=>{if(!fileInput.files[0])return;fileName=fileInput.files[0].name.replace(/\.[^.]+$/,'');const url=URL.createObjectURL(fileInput.files[0]);image=new Image();image.onload=()=>{preview.src=url;preview.classList.remove('hidden');info.textContent=`Original: ${image.width} × ${image.height}px • ${(fileInput.files[0].size/1024).toFixed(1)} KB`;processBtn.disabled=false;status.textContent='Image ready.'};image.src=url;});
+function canvasBlob(canvas,type,quality){return new Promise(resolve=>canvas.toBlob(resolve,type,quality));}
+function drawCover(ctx,img,x,y,w,h){let s=Math.max(w/img.width,h/img.height),sw=w/s,sh=h/s,sx=(img.width-sw)/2,sy=(img.height-sh)/2;ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);}
+processBtn.addEventListener('click',async()=>{
+if(!image)return;status.textContent='Processing...';download.classList.add('hidden');
+try{
+let c=document.createElement('canvas'),ctx=c.getContext('2d'),type='image/jpeg',quality=.92;
+if(tool==='compress'){c.width=image.width;c.height=image.height;ctx.drawImage(image,0,0);type=document.getElementById('format').value;let target=Number(document.getElementById('targetKB').value)*1024,blob=null;for(let q=.92;q>=.12;q-=.08){blob=await canvasBlob(c,type,q);if(blob.size<=target)break;}if(!blob)throw Error('Could not process image');finish(blob);status.textContent=`Done: ${(blob.size/1024).toFixed(1)} KB (target is approximate).`;return;}
+if(tool==='resize'){let w=Number(width.value),h=Number(height.value);if(document.getElementById('ratio').value==='yes'){let s=Math.min(w/image.width,h/image.height);w=Math.round(image.width*s);h=Math.round(image.height*s);}c.width=w;c.height=h;ctx.drawImage(image,0,0,w,h);type=document.getElementById('format').value;}
+if(tool==='passport'){c.width=Number(width.value);c.height=Number(height.value);ctx.fillStyle=document.getElementById('bg').value;ctx.fillRect(0,0,c.width,c.height);drawCover(ctx,image,0,0,c.width,c.height);type='image/jpeg';}
+if(tool==='crop'){let a=document.getElementById('aspect').value,ar=a==='free'?image.width/image.height:a==='1:1'?1:a==='3:4'?.75:a==='4:3'?4/3:a==='35:45'?35/45:4/5;let w=image.width,h=image.height;if(w/h>ar)w=h*ar;else h=w/ar;c.width=Number(document.getElementById('width').value);c.height=Math.round(c.width/ar);ctx.drawImage(image,(image.width-w)/2,(image.height-h)/2,w,h,0,0,c.width,c.height);}
+if(tool==='convert'){c.width=image.width;c.height=image.height;type=document.getElementById('format').value;quality=Math.max(.1,Math.min(1,Number(document.getElementById('quality').value)));if(type==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);}ctx.drawImage(image,0,0);}
+if(tool==='a4'){c.width=2480;c.height=3508;ctx.fillStyle=document.getElementById('bg').value;ctx.fillRect(0,0,c.width,c.height);let cols=Math.max(1,Math.min(8,Number(document.getElementById('cols').value))),rows=Math.max(1,Math.min(12,Number(document.getElementById('rows').value))),pw=Number(document.getElementById('mmw').value)*300/25.4,ph=Number(document.getElementById('mmh').value)*300/25.4,gap=35,totalW=cols*pw+(cols-1)*gap,totalH=rows*ph+(rows-1)*gap,startX=(c.width-totalW)/2,startY=(c.height-totalH)/2;for(let r=0;r<rows;r++)for(let col=0;col<cols;col++){let x=startX+col*(pw+gap),y=startY+r*(ph+gap);drawCover(ctx,image,x,y,pw,ph);ctx.strokeStyle='#bbb';ctx.strokeRect(x,y,pw,ph);}type='image/jpeg';}
+let blob=await canvasBlob(c,type,quality);finish(blob);status.textContent=`Ready! Output: ${c.width} × ${c.height}px • ${(blob.size/1024).toFixed(1)} KB`;
+}catch(e){status.textContent='Error: '+e.message+' — please check image and settings.'}
+});
+function finish(blob){if(resultUrl)URL.revokeObjectURL(resultUrl);resultUrl=URL.createObjectURL(blob);download.href=resultUrl;download.download=fileName+'-as-net-zone.'+(blob.type==='image/png'?'png':blob.type==='image/webp'?'webp':'jpg');download.classList.remove('hidden');}
+selectTool('compress');
+</script>
+</body>
+</html>
