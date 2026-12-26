@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update sitemap URL to match your deployed domain
+Sitemap: https://anikhelpzone.com/sitemap.xml
