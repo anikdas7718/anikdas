@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anik Das | Founder of AS NET ZONE</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#040712',
+                            900: '#0a0f1f',
+                            800: '#11182c',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -40px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 25px) scale(0.95)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Glossy / Glassmorphism Styles */
+        body {
+            background-color: #040712;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        .glass-nav {
+            background: rgba(10, 15, 31, 0.65);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .glass-card:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.025) 100%);
+            border-color: rgba(96, 165, 250, 0.4);
+            box-shadow: 0 16px 40px -8px rgba(59, 130, 246, 0.25), 0 0 20px -5px rgba(168, 85, 247, 0.2), inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+            transform: translateY(-4px);
+        }
+
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa 0%, #818cf8 45%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-btn {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            box-shadow: 0 8px 25px -5px rgba(59, 130, 246, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .gradient-btn:hover {
+            box-shadow: 0 12px 30px -5px rgba(124, 58, 237, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            transform: translateY(-2px);
+        }
+
+        /* Subtle glossy shine sweep on cards */
+        .shine-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shine-effect::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -75%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.06) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(25deg);
+            transition: all 0.75s ease;
+            pointer-events: none;
+        }
+
+        .shine-effect:hover::after {
+            left: 135%;
+        }
+
+        /* Scroll reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Background grid overlay */
+        .bg-grid {
+            background-size: 44px 44px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-blue-500/30 selection:text-blue-200">
+
+    <!-- Ambient Glowing Background Blobs -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="bg-grid absolute inset-0 opacity-70"></div>
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-blue-600/20 rounded-full blur-[120px] animate-blob"></div>
+        <div class="absolute top-1/3 -right-32 w-[28rem] h-[28rem] bg-purple-600/20 rounded-full blur-[130px] animate-blob" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-0 left-1/3 w-96 h-96 bg-indigo-600/15 rounded-full blur-[120px] animate-blob" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 inset-x-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl gradient-btn flex items-center justify-center text-white font-display font-bold text-lg">
+                        A
+                    </div>
+                    <div class="flex flex-col leading-tight">
+                        <span class="font-display font-bold text-white tracking-tight text-base sm:text-lg group-hover:text-blue-300 transition-colors">Anik Das</span>
+                        <span class="text-[10px] font-semibold tracking-widest uppercase text-blue-400">AS NET ZONE</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#home" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">Home</a>
+                    <a href="#about" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">About</a>
+                    <a href="#skills" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">Skills</a>
+                    <a href="#services" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">Services</a>
+                    <a href="#webdev" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">Web Dev</a>
+                    <a href="#contact" class="ml-2 px-4 py-2 rounded-xl text-sm font-semibold text-white gradient-btn">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl glass-pill text-slate-200 hover:text-white transition-colors">
+                    <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-dark-900/95 backdrop-blur-xl">
+            <div class="px-4 py-4 space-y-2">
+                <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white transition-colors">Home</a>
+                <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white transition-colors">About</a>
+                <a href="#skills" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white transition-colors">Skills</a>
+                <a href="#services" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white transition-colors">Services</a>
+                <a href="#webdev" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white transition-colors">Web Dev</a>
+                <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-center text-white gradient-btn mt-2">Contact Me</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+
+        <!-- 1. Hero / Personal Introduction Section -->
+        <section id="home" class="min-h-screen flex items-center pt-24 pb-16 sm:pt-28 sm:pb-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left reveal">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-pill text-xs sm:text-sm font-medium text-blue-300 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Available for Online &amp; Web Services
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-[1.1] mb-4">
+                        Anik <span class="gradient-text">Das</span>
+                    </h1>
+
+                    <h2 class="font-display font-semibold text-xl sm:text-2xl lg:text-3xl text-slate-200 mb-5 flex items-center justify-center lg:justify-start gap-2.5">
+                        <i data-lucide="sparkles" class="w-6 h-6 text-purple-400"></i>
+                        Founder of <span class="text-blue-400">AS NET ZONE</span>
+                    </h2>
+
+                    <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        College student, passionate coding enthusiast, and your trusted partner for fast, reliable digital &amp; cyber cafe services and modern website development.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#services" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-semibold text-white gradient-btn inline-flex items-center justify-center gap-2">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                            Explore Services
+                        </a>
+                        <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-semibold text-slate-100 glass-card hover:text-white inline-flex items-center justify-center gap-2">
+                            <i data-lucide="phone-call" class="w-5 h-5 text-blue-400"></i>
+                            Contact Me
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Right Glossy Profile Card -->
+                <div class="lg:col-span-5 flex justify-center reveal" style="transition-delay: 150ms;">
+                    <div class="relative w-full max-w-sm animate-float">
+                        <!-- Subtle glow behind card -->
+                        <div class="absolute -inset-1 bg-gradient-to-r from-blue-500/40 via-indigo-500/40 to-purple-500/40 rounded-[2rem] blur-2xl opacity-60"></div>
+                        
+                        <div class="relative glass-card shine-effect rounded-[2rem] p-7 sm:p-8 text-center">
+                            <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-2xl bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-white/15 flex items-center justify-center mb-5 shadow-inner">
+                                <i data-lucide="user-circle-2" class="w-14 h-14 text-blue-300"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl text-white">Anik Das</h3>
+                            <p class="text-sm font-medium text-blue-400 mt-1">Founder &bull; AS NET ZONE</p>
+                            
+                            <div class="grid grid-cols-3 gap-3 mt-6 pt-6 border-t border-white/10">
+                                <div>
+                                    <p class="font-display font-bold text-lg text-white">19+</p>
+                                    <p class="text-[11px] text-slate-400 uppercase tracking-wider">Age</p>
+                                </div>
+                                <div class="border-x border-white/10">
+                                    <p class="font-display font-bold text-lg text-blue-400">Code</p>
+                                    <p class="text-[11px] text-slate-400 uppercase tracking-wider">Passion</p>
+                                </div>
+                                <div>
+                                    <p class="font-display font-bold text-lg text-purple-400">24/7</p>
+                                    <p class="text-[11px] text-slate-400 uppercase tracking-wider">Support</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Me Section -->
+        <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 reveal">
+                    <span class="inline-block px-3.5 py-1 rounded-full glass-pill text-xs font-semibold tracking-wider uppercase text-blue-400 mb-3">About Me</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Get to Know <span class="gradient-text">Anik Das</span></h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+                    <!-- Bio Card -->
+                    <div class="lg:col-span-7 glass-card shine-effect rounded-3xl p-6 sm:p-8 flex flex-col justify-center reveal">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-500/15 border border-blue-400/25 flex items-center justify-center mb-5">
+                            <i data-lucide="terminal" class="w-6 h-6 text-blue-400"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-white mb-4">Passionate About Technology &amp; Digital Empowerment</h3>
+                        <p class="text-slate-300 leading-relaxed mb-4">
+                            Hello! I am <strong class="text-white">Anik Das</strong>, a dedicated college student and the founder of <strong class="text-blue-400">AS NET ZONE</strong>. I have a deep passion for coding, web development, and exploring modern digital technologies.
+                        </p>
+                        <p class="text-slate-400 leading-relaxed">
+                            Through AS NET ZONE, my mission is to make everyday online tasks effortless and accessible for everyone—offering reliable, fast, and hassle-free cyber cafe and digital documentation services alongside custom website creation.
+                        </p>
+                    </div>
+
+                    <!-- Key Details Grid -->
+                    <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 reveal" style="transition-delay: 120ms;">
+                        <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-400/20 flex items-center justify-center shrink-0">
+                                <i data-lucide="user" class="w-5 h-5 text-blue-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase tracking-wider font-medium">Name</p>
+                                <p class="text-base font-semibold text-white">Anik Das</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-400/20 flex items-center justify-center shrink-0">
+                                <i data-lucide="calendar" class="w-5 h-5 text-indigo-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase tracking-wider font-medium">Age</p>
+                                <p class="text-base font-semibold text-white">19+</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-400/20 flex items-center justify-center shrink-0">
+                                <i data-lucide="graduation-cap" class="w-5 h-5 text-purple-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase tracking-wider font-medium">Profession</p>
+                                <p class="text-base font-semibold text-white">College Student</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/20 flex items-center justify-center shrink-0">
+                                <i data-lucide="briefcase" class="w-5 h-5 text-cyan-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase tracking-wider font-medium">Role</p>
+                                <p class="text-base font-semibold text-white">Founder of AS NET ZONE</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Skills & Interests Section -->
+        <section id="skills" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 reveal">
+                    <span class="inline-block px-3.5 py-1 rounded-full glass-pill text-xs font-semibold tracking-wider uppercase text-purple-400 mb-3">Skills &amp; Interests</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Driven by <span class="gradient-text">Coding &amp; Innovation</span></h2>
+                    <p class="text-slate-400 mt-3 text-sm sm:text-base">Continuously learning and building modern digital solutions.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+                    <!-- Skill Card 1 -->
+                    <div class="glass-card shine-effect rounded-3xl p-6 text-center reveal">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-500/15 border border-blue-400/25 flex items-center justify-center mb-4">
+                            <i data-lucide="code-2" class="w-7 h-7 text-blue-400"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Coding</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Strong interest in writing clean, logical code and exploring modern programming concepts.</p>
+                    </div>
+
+                    <!-- Skill Card 2 -->
+                    <div class="glass-card shine-effect rounded-3xl p-6 text-center reveal" style="transition-delay: 80ms;">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-purple-500/15 border border-purple-400/25 flex items-center justify-center mb-4">
+                            <i data-lucide="globe" class="w-7 h-7 text-purple-400"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Web Development</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Designing sleek, responsive, and user-friendly websites tailored for every screen size.</p>
+                    </div>
+
+                    <!-- Skill Card 3 -->
+                    <div class="glass-card shine-effect rounded-3xl p-6 text-center reveal" style="transition-delay: 160ms;">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center mb-4">
+                            <i data-lucide="lightbulb" class="w-7 h-7 text-indigo-400"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Problem Solving</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Analytical approach to troubleshooting technical issues and simplifying complex online tasks.</p>
+                    </div>
+
+                    <!-- Skill Card 4 -->
+                    <div class="glass-card shine-effect rounded-3xl p-6 text-center reveal" style="transition-delay: 240ms;">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center mb-4">
+                            <i data-lucide="cpu" class="w-7 h-7 text-cyan-400"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Digital Solutions</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Delivering dependable cyber cafe workflows, e-governance portals, and documentation help.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Digital Services Section (AS NET ZONE) -->
+        <section id="services" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 reveal">
+                    <span class="inline-block px-3.5 py-1 rounded-full glass-pill text-xs font-semibold tracking-wider uppercase text-blue-400 mb-3">AS NET ZONE</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Digital &amp; <span class="gradient-text">Cyber Cafe Services</span></h2>
+                    <p class="text-slate-400 mt-3 text-sm sm:text-base">Fast, accurate, and trusted online services all under one roof.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Service 1: Voter Card -->
+                    <div class="glass-card shine-effect rounded-3xl p-6 sm:p-7 reveal">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-500/15 border border-blue-400/25 flex items-center justify-center mb-5">
+                            <i data-lucide="vote" class="w-6 h-6 text-blue-400"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Voter Card Services</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">New Voter ID registration, correction of details, address transfer, and digital updates.</p>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-blue-300">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> New &bull; Correction &bull; Updates
+                        </span>
+                    </div>
+
+                    <!-- Service 2: PAN Card -->
+                    <div class="glass-card shine-effect rounded-3xl p-6 sm:p-7 reveal" style="transition-delay: 80ms;">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-400/25 flex items-center justify-center mb-5">
+                            <i data-lucide="credit-card" class="w-6 h-6 text-purple-400"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-2">PAN Card Services</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Hassle-free new PAN application, name/photo/DOB updates, and instant e-PAN reprint requests.</p>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-purple-300">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Apply &bull; Update &bull; Reprint
+                        </span>
+                    </div>
+
+                    <!-- Service 3: Aadhaar Card -->
+                    <div class="glass-card shine-effect rounded-3xl p-6 sm:p-7 reveal" style="transition-delay: 160ms;">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center mb-5">
+                            <i data-lucide="fingerprint" class="w-6 h-6 text-indigo-400"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Aadhaar Card Services</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Online Aadhaar assistance, demographic updates, e-Aadhaar download, and high-quality printouts.</p>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-300">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Updates &bull; Print &bull; Online Help
+                        </span>
+                    </div>
+
+                    <!-- Service 4: Printing & Scanning -->
+                    <div class="glass-card shine-effect rounded-3xl p-6 sm:p-7 reveal">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center mb-5">
+                            <i data-lucide="printer" class="w-6 h-6 text-cyan-400"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Printing &amp; Scanning</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Crisp color &amp; B/W document printing, passport-size photos, high-res scanning, and Xerox copies.</p>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-cyan-300">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Documents &bull; Photos &bull; Xerox
+                        </span>
+                    </div>
+
+                    <!-- Service 5: Many More Cyber Cafe Services -->
+                    <div class="glass-card shine-effect rounded-3xl p-6 sm:p-7 md:col-span-2 lg:col-span-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 reveal" style="transition-delay: 80ms;">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center mb-4">
+                                <i data-lucide="layout-grid" class="w-6 h-6 text-emerald-400"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-2">Many More Cyber Cafe &amp; Online Services</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed max-w-xl">
+                                From online form fill-ups, exam applications, bill payments, and lamination to PDF editing and government portal assistance — <strong class="text-slate-200">contact me for any kind of online services.</strong>
+                            </p>
+                        </div>
+                        <a href="#contact" class="shrink-0 px-6 py-3 rounded-xl font-semibold text-sm text-white gradient-btn inline-flex items-center gap-2">
+                            Get Help Now
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Website Development Section -->
+        <section id="webdev" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="glass-card shine-effect rounded-[2rem] p-7 sm:p-12 lg:p-14 relative overflow-hidden reveal">
+                    <!-- Decorative glow inside card -->
+                    <div class="absolute -top-24 -right-24 w-72 h-72 bg-purple-600/20 rounded-full blur-[90px] pointer-events-none"></div>
+                    <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-blue-600/20 rounded-full blur-[90px] pointer-events-none"></div>
+
+                    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                        <div class="lg:col-span-7">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-pill text-xs font-semibold tracking-wider uppercase text-purple-300 mb-4">
+                                <i data-lucide="code" class="w-3.5 h-3.5"></i> Featured Service
+                            </span>
+                            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-4">Custom <span class="gradient-text">Website Development</span></h2>
+                            <p class="text-slate-300 leading-relaxed mb-6">
+                                Looking to take your business, shop, or personal brand online? I craft modern, fast, and responsive websites with clean aesthetics and smooth user experiences.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7">
+                                <div class="glass-pill rounded-xl px-4 py-3 flex items-center gap-2.5 text-sm text-slate-200">
+                                    <i data-lucide="smartphone" class="w-4 h-4 text-blue-400 shrink-0"></i>
+                                    Responsive Design
+                                </div>
+                                <div class="glass-pill rounded-xl px-4 py-3 flex items-center gap-2.5 text-sm text-slate-200">
+                                    <i data-lucide="zap" class="w-4 h-4 text-purple-400 shrink-0"></i>
+                                    Fast &amp; Modern UI
+                                </div>
+                                <div class="glass-pill rounded-xl px-4 py-3 flex items-center gap-2.5 text-sm text-slate-200">
+                                    <i data-lucide="sliders" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+                                    Custom Built
+                                </div>
+                            </div>
+                            <a href="#contact" class="px-7 py-3.5 rounded-2xl font-semibold text-white gradient-btn inline-flex items-center gap-2">
+                                <i data-lucide="message-square" class="w-5 h-5"></i>
+                                Start Your Website
+                            </a>
+                        </div>
+
+                        <div class="lg:col-span-5">
+                            <!-- Code Mockup Visual -->
+                            <div class="rounded-2xl bg-dark-950/90 border border-white/10 shadow-2xl overflow-hidden">
+                                <div class="flex items-center gap-2 px-4 py-3 bg-white/5 border-b border-white/10">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                                    <span class="ml-2 text-xs text-slate-400 font-mono">as-net-zone.html</span>
+                                </div>
+                                <div class="p-5 font-mono text-xs sm:text-sm leading-relaxed text-slate-300 space-y-1.5">
+                                    <p><span class="text-purple-400">const</span> <span class="text-blue-400">developer</span> = {</p>
+                                    <p class="pl-4">name: <span class="text-emerald-300">'Anik Das'</span>,</p>
+                                    <p class="pl-4">brand: <span class="text-emerald-300">'AS NET ZONE'</span>,</p>
+                                    <p class="pl-4">focus: <span class="text-emerald-300">'Modern Websites'</span>,</p>
+                                    <p class="pl-4">quality: <span class="text-amber-300">100</span></p>
+                                    <p>};</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Contact Section -->
+        <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-10 sm:mb-12 reveal">
+                    <span class="inline-block px-3.5 py-1 rounded-full glass-pill text-xs font-semibold tracking-wider uppercase text-blue-400 mb-3">Get In Touch</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Contact <span class="gradient-text">AS NET ZONE</span></h2>
+                    <p class="text-slate-400 mt-3 text-sm sm:text-base">Reach out directly for any online service, cyber cafe help, or website project.</p>
+                </div>
+
+                <div class="glass-card shine-effect rounded-[2rem] p-8 sm:p-12 text-center reveal">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-white/15 flex items-center justify-center mb-6">
+                        <i data-lucide="phone-call" class="w-8 h-8 text-blue-400"></i>
+                    </div>
+
+                    <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-2">Direct Contact Number</p>
+                    <a href="tel:+917718702956" class="inline-block font-display font-extrabold text-3xl sm:text-5xl tracking-tight gradient-text hover:opacity-90 transition-opacity mb-8">
+                        7718702956
+                    </a>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="tel:+917718702956" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl font-semibold text-white gradient-btn inline-flex items-center justify-center gap-2">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                            Call Now
+                        </a>
+                        <a href="https://wa.me/917718702956?text=Hello%20Anik%2C%20I%20would%20like%20to%20inquire%20about%20your%20services%20at%20AS%20NET%20ZONE." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl font-semibold text-white bg-emerald-600/90 hover:bg-emerald-500 border border-emerald-400/30 shadow-lg shadow-emerald-600/25 transition-all hover:-translate-y-0.5 inline-flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 7. Footer -->
+    <footer class="relative z-10 border-t border-white/10 bg-dark-950/80 backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded-lg gradient-btn flex items-center justify-center text-white font-display font-bold text-sm">A</div>
+                <span class="font-display font-semibold text-white text-sm">Anik Das <span class="text-slate-500 mx-1">|</span> <span class="text-blue-400">AS NET ZONE</span></span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400">
+                &copy; 2026 Anik Das &bull; AS NET ZONE. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Subtle scroll reveal animation using IntersectionObserver
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
